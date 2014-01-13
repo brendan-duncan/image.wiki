@@ -2,7 +2,7 @@
 
 **image** is a Dart library providing the ability to load, save and manipulate images in a variety of different file formats, including PNG, JPG and TGA (with more formats coming soon).  The image library has no dependencies on dart:io or dart:html, so you can use the library for both server and web applications.
 
-[Examples](https://bitbucket.org/brendan_duncan/image/wiki/Examples)
+[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 
 ##Image Functions
 - Image **brightness**(Image src, int brightness);

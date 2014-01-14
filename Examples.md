@@ -1,4 +1,4 @@
-Load a jpeg, resize it, and save it as a png:
+**Load a jpeg, resize it, and save it as a png:**
 
     import 'dart:io' as Io;
     import 'package:image/image.dart';
@@ -15,7 +15,7 @@ Load a jpeg, resize it, and save it as a png:
             ..writeAsBytesSync(writePng(thumbnail));
     }
 
-Create an image, draw some text, save it as a png:
+**Create an image, draw some text, save it as a png:**
 
     import 'dart:io' as Io;
     import 'package:image/image.dart';
@@ -42,4 +42,13 @@ Create an image, draw some text, save it as a png:
       new Io.File('out/test.png')
             ..createSync(recursive: true)
             ..writeAsBytesSync(png);
+    }
+
+** Map the grayscale of the image to its alpha channel **
+
+    Image grayscaleAlpha(Image image) {
+        // Make sure the image is in RGBA format.
+        image.format = Image.RGBA;
+        // Map the LUMINANCE (grayscale) of the image to the alpha channel.
+        return remapColors(image, alpha: LUMINANCE);
     }

@@ -1,4 +1,4 @@
-**Load a jpeg, resize it, and save it as a png:**
+**Load a jpeg, resize it, and save it as a png**
 
     import 'dart:io' as Io;
     import 'package:image/image.dart';
@@ -15,7 +15,7 @@
             ..writeAsBytesSync(writePng(thumbnail));
     }
 
-**Create an image, draw some text, save it as a png:**
+**Create an image, draw some text, save it as a png**
 
     import 'dart:io' as Io;
     import 'package:image/image.dart';
@@ -44,7 +44,7 @@
             ..writeAsBytesSync(png);
     }
 
-** Map the grayscale of the image to its alpha channel **
+**Map the grayscale of the image to its alpha channel**
 
     Image grayscaleAlpha(Image image) {
         // Make sure the image is in RGBA format.

@@ -37,7 +37,7 @@
 
   _Create a resized copy of the image._
   
-- Image copyRotate(Image src, num angle, {int interpolation: LINEAR}) {
+- Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR}) {
 
   _Returns a copy of the [src] image, rotated by [angle] degrees._
   

@@ -85,7 +85,7 @@
 
   _Fill a rectangle with the given color._
 
-- List findTrim(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});
+- List&lt;int&gt; findTrim(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});
 
   _Find the crop area to be used by the trim function.  Returns the coordinates as [x, y, width, height]._
 
@@ -117,7 +117,7 @@
 
   _Pixelate the image._
   
-- BitmapFont **readFontZip**(List<int> bytes);
+- BitmapFont **readFontZip**(List&lt;int&gt; bytes);
 
   _Load a BitmapFont from a zip file._
   
@@ -125,15 +125,15 @@
 
   _Load a BitmapFont from a font file and image._
   
-- Image **readJpg**(List<int> bytes);
+- Image **readJpg**(List&lt;int&gt; bytes);
 
   _Load an Image from JPG formatted data._
   
-- Image **readPng**(List<int> bytes);
+- Image **readPng**(List&lt;int&gt; bytes);
 
   _Load an Image from PNG formatted data._
   
-- Image **readTga**(List<int> bytes);
+- Image **readTga**(List&lt;int&gt; bytes);
 
   _Load an Image from TGA formatted data._
   
@@ -145,14 +145,14 @@
 
   _Apply a smooth convolution filter to the image._
   
-- List<int> **writeJpg**(Image image, {int quality: 100});
+- List&lt;int&gt; **writeJpg**(Image image, {int quality: 100});
 
   _Generate JPG formatted data for the given image._
   
-- List<int> **writePng**(Image image, {int level: 6});
+- List&lt;int&gt; **writePng**(Image image, {int level: 6});
 
   _Generate PNG formatted data for the given image._
   
-- List<int> **writeTga**(Image image);
+- List&lt;int&gt; **writeTga**(Image image);
 
   _Generate TGA formatted data for the given image._

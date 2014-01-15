@@ -83,7 +83,7 @@
 
   _Fill a rectangle with the given color._
 
-- List&lt;int&gt; findTrim(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});
+- List&lt;int&gt; **findTrim**(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});
 
   _Find the crop area to be used by the trim function.  Returns the coordinates as [x, y, width, height]._
 

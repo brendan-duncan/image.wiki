@@ -84,7 +84,11 @@
 - Image **fillRect**(Image src, int x1, int y1, int x2, int y2, int color);
 
   _Fill a rectangle with the given color._
-  
+
+- List findTrim(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});
+
+  _Find the crop area to be used by the trim function.  Returns the coordinates as [x, y, width, height]._
+
 - Image **flip**(Image src, int mode);
 
   _Flip the image with FLIP_HORIZONTAL, FLIP_VERTICAL, or FLIP_BOTH._

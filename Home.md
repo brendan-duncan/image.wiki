@@ -21,7 +21,7 @@
 
   _Apply the Contrast convolution filter to the image._
   
-- Image **convolution**(Image src, List<num> filter, num filterDiv, num offset);
+- Image **convolution**(Image src, List&lt;num&gt; filter, num filterDiv, num offset);
 
   _Apply a convolution filter to the image._
   

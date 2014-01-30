@@ -1,4 +1,4 @@
-**image** is a Dart library providing the ability to load, save and manipulate images in a variety of different file formats, including PNG, JPG and TGA (with more formats coming soon).  The image library has no dependencies on dart:io or dart:html, so you can use the library for both server and web applications.
+**image** is a Dart library providing the ability to load, save and manipulate images in a variety of different file formats, including PNG, JPEG, Targa and WebP.  The image library has no dependencies on dart:io or dart:html, so you can use the library for both server and web applications.
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 

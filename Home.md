@@ -125,15 +125,19 @@
   
 - Image **readJpg**(List&lt;int&gt; bytes);
 
-  _Load an Image from JPG formatted data._
+  _Decode a JPEG formatted image._
   
 - Image **readPng**(List&lt;int&gt; bytes);
 
-  _Load an Image from PNG formatted data._
+  _Decode a PNG formatted image._
   
 - Image **readTga**(List&lt;int&gt; bytes);
 
-  _Load an Image from TGA formatted data._
+  _Decode a Targa formatted image._
+
+- Image **readWebP**(List&lt;int&gt; bytes);
+
+  _Decode a WebP formatted image._
   
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});
 

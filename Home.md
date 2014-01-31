@@ -40,7 +40,23 @@
 - Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR}) {
 
   _Returns a copy of the [src] image, rotated by [angle] degrees._
+
+- Image **decodeJpg**(List&lt;int&gt; bytes);
+
+  _Decode a JPEG formatted image._
   
+- Image **decodePng**(List&lt;int&gt; bytes);
+
+  _Decode a PNG formatted image._
+  
+- Image **decodeTga**(List&lt;int&gt; bytes);
+
+  _Decode a Targa formatted image._
+
+- Image **decodeWebP**(List&lt;int&gt; bytes);
+
+  _Decode a WebP formatted image._
+
 - Image **drawChar**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
 
   _Draw a single character with the given font._
@@ -51,7 +67,7 @@
   
 - Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color,
                      {bool antialias: false, num thickness: 1});
-                     
+
   _Draw a line._
   
 - Image **drawPixel**(Image image, int x, int y, int color, [int opacity = 0xff]);
@@ -74,7 +90,19 @@
 - Image **emboss**(Image src);
 
   _Apply the Emboss convolution filter._
+
+- List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});
+
+  _Encode an image with the JPEG format._
   
+- List&lt;int&gt; **encodePng**(Image image, {int level: 6});
+
+  _Encode an image with the PNG format._
+  
+- List&lt;int&gt; **encodeTga**(Image image);
+
+  _Encode an image with the Targa format._
+
 - Image **fill**(Image image, int color);
 
   _Fill the image with the given color._
@@ -123,22 +151,6 @@
 
   _Load a BitmapFont from a font file and image._
   
-- Image **readJpg**(List&lt;int&gt; bytes);
-
-  _Decode a JPEG formatted image._
-  
-- Image **readPng**(List&lt;int&gt; bytes);
-
-  _Decode a PNG formatted image._
-  
-- Image **readTga**(List&lt;int&gt; bytes);
-
-  _Decode a Targa formatted image._
-
-- Image **readWebP**(List&lt;int&gt; bytes);
-
-  _Decode a WebP formatted image._
-  
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});
 
   _Remap the color channels of an image._
@@ -146,15 +158,4 @@
 - Image **smooth**(Image src, num w);
 
   _Apply a smooth convolution filter to the image._
-  
-- List&lt;int&gt; **writeJpg**(Image image, {int quality: 100});
 
-  _Generate JPG formatted data for the given image._
-  
-- List&lt;int&gt; **writePng**(Image image, {int level: 6});
-
-  _Generate PNG formatted data for the given image._
-  
-- List&lt;int&gt; **writeTga**(Image image);
-
-  _Generate TGA formatted data for the given image._

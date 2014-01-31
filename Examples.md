@@ -64,3 +64,30 @@
               ..writeAsBytesSync(encodePng(frame.image));
       }
     }
+
+** Load a directory of images, auto-trim the first image, and apply the trim to all subsequent images. **
+
+    import 'dart:io' as Io;
+    import 'package:image/image.dart';
+    void main(List<String> argv) {
+      String path = argv[0];
+      Io.Directory dir = new Io.Directory(path);
+      List files = dir.listSync();
+      List<int> trimRect;
+      for (var f in files) {
+        if (f is! Io.File) {
+          continue;
+        }
+        List<int> bytes = f.readBytesSync();
+        Image image = decodeNamedImage(bytes, f.path);
+        if (image == null) {
+          continue;
+        }
+        if (trimRect == null) {
+          trimRect = findTrim(image, mode: TRIM_TRANSPARENT);
+        }
+        Image trimmed = copyCrop(image, trimRect[0], trimRect[1], trimRect[2], trimRect[3]);
+        String name = f.path.split(new RegExp(r'(/|\\)')).last;
+        new Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
+      }
+    }

@@ -44,6 +44,10 @@
 - Image **decodeJpg**(List&lt;int&gt; bytes);
 
   _Decode a JPEG formatted image._
+
+- Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);
+
+  _Identify the format of the image and decode it with the appropriate decoder._
   
 - Image **decodePng**(List&lt;int&gt; bytes);
 
@@ -94,6 +98,10 @@
 - List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});
 
   _Encode an image with the JPEG format._
+
+- List&lt;int&gt; **encodeNamedImage**(Image image, String name);
+
+  _Identify the format of the image and encode it with the appropriate encoder._
   
 - List&lt;int&gt; **encodePng**(Image image, {int level: 6});
 

@@ -4,14 +4,13 @@
     import 'package:image/image.dart';
     void main() {
       // Read a jpeg image from file.
-      Image image = decodeJpg(new Io.File('res/cat-eye04.jpg').readAsBytesSync());
+      Image image = decodeJpg(new Io.File('test.jpg').readAsBytesSync());
 
       // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
       Image thumbnail = copyResize(image, 120);
     
       // Save the thumbnail as a PNG.
-      new Io.File('out/thumbnail-cat-eye04.png')
-            ..createSync(recursive: true)
+      new Io.File('out/thumbnail-test.png')
             ..writeAsBytesSync(encodePng(thumbnail));
     }
 
@@ -39,8 +38,7 @@
       List<int> png = encodePng(image);
       
       // Save it to disk
-      new Io.File('out/test.png')
-            ..createSync(recursive: true)
+      new Io.File('test.png')
             ..writeAsBytesSync(png);
     }
 

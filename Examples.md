@@ -52,3 +52,19 @@
         // Map the LUMINANCE (grayscale) of the image to the alpha channel.
         return remapColors(image, alpha: LUMINANCE);
     }
+
+**Save the frames from a WebP animation to PNG files**
+
+    import 'dart:io' as Io;
+    import 'package:image/image.dart';
+    void main() {
+      Io.File file = new Io.File('BladeRunner.webp');
+      List<int> bytes = file.readAsBytesSync();
+      Animation anim = new WebPDecoder().decodeAnimation(bytes);
+      for (int i = 0; i < anim.numFrames; ++i) {
+        AnimationFrame frame = anim[i];
+        List<int> png = new PngEncoder().encode(frame.image);
+        new Io.File('BladeRunner_$i.png')
+              ..writeAsBytesSync(png);
+      }
+    }

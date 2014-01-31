@@ -58,8 +58,7 @@
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main() {
-      Io.File file = new Io.File('BladeRunner.webp');
-      List<int> bytes = file.readAsBytesSync();
+      List<int> bytes = new Io.File('BladeRunner.webp').readAsBytesSync();
       Animation anim = new WebPDecoder().decodeAnimation(bytes);
       for (int i = 0; i < anim.numFrames; ++i) {
         AnimationFrame frame = anim[i];

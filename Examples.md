@@ -4,7 +4,7 @@
     import 'package:image/image.dart';
     void main() {
       // Read a jpeg image from file.
-      Image image = readJpg(new Io.File('res/cat-eye04.jpg').readAsBytesSync());
+      Image image = decodeJpg(new Io.File('res/cat-eye04.jpg').readAsBytesSync());
 
       // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
       Image thumbnail = copyResize(image, 120);
@@ -12,7 +12,7 @@
       // Save the thumbnail as a PNG.
       new Io.File('out/thumbnail-cat-eye04.png')
             ..createSync(recursive: true)
-            ..writeAsBytesSync(writePng(thumbnail));
+            ..writeAsBytesSync(encodePng(thumbnail));
     }
 
 **Create an image, draw some text, save it as a png**
@@ -36,7 +36,7 @@
       gaussianBlur(image, 10);
       
       // Generate a PNG
-      List<int> png = writePng(image);
+      List<int> png = encodePng(image);
       
       // Save it to disk
       new Io.File('out/test.png')
@@ -62,8 +62,7 @@
       Animation anim = new WebPDecoder().decodeAnimation(bytes);
       for (int i = 0; i < anim.numFrames; ++i) {
         AnimationFrame frame = anim[i];
-        List<int> png = new PngEncoder().encode(frame.image);
         new Io.File('BladeRunner_$i.png')
-              ..writeAsBytesSync(png);
+              ..writeAsBytesSync(encodePng(frame.image));
       }
     }

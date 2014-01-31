@@ -65,7 +65,7 @@
       }
     }
 
-** Load a directory of images, auto-trim the first image, and apply the trim to all subsequent images. **
+** Load a directory of images, auto-trim the first image, and apply the trim to all subsequent images.**
 
     import 'dart:io' as Io;
     import 'package:image/image.dart';

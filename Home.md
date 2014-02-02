@@ -47,6 +47,10 @@ The image library has no dependencies on dart:io or dart:html, so you can use th
 
   _Decode a GIF formatted image._
 
+- Animation **decodeGifAnimation**(List&lt;int&gt; bytes);
+
+  _Decode an animated Gif file.  If the gif isn't animated, the animation will contain a single frame with the gif's image._
+
 - Image **decodeJpg**(List&lt;int&gt; bytes);
 
   _Decode a JPEG formatted image._
@@ -66,6 +70,10 @@ The image library has no dependencies on dart:io or dart:html, so you can use th
 - Image **decodeWebP**(List&lt;int&gt; bytes);
 
   _Decode a WebP formatted image._
+
+- Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);
+
+  _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._
 
 - Image **drawChar**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
 

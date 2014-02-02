@@ -2,6 +2,17 @@
 
 The image library has no dependencies on dart:io or dart:html, so you can use the library for both server and web applications.
 
+**Supported Image Formats:**
+
+_Read/Write:_
+* PNG
+* JPEG
+* TGA
+
+_Read Only:_
+* GIF
+* WebP
+
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 
 ##Image Functions

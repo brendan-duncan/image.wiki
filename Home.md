@@ -43,6 +43,10 @@ The image library has no dependencies on dart:io or dart:html, so you can use th
 
   _Returns a copy of the [src] image, rotated by [angle] degrees._
 
+- Image **decodeGif**(List&lt;int&gt; bytes);
+
+  _Decode a GIF formatted image._
+
 - Image **decodeJpg**(List&lt;int&gt; bytes);
 
   _Decode a JPEG formatted image._

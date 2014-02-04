@@ -64,19 +64,19 @@ _Read Only:_
 - List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});<br>
   _Encode an image with the JPEG format._<br>
   - **image**: The image to encode.<br>
-  - **quality**: The JPEG quality, in the range [0, 100] where 100 is highest quality.
+  - **quality**: The JPEG quality, in the range [0, 100] where 100 is highest quality.<br>
   Returns: the encoded bytes.
 
 - List&lt;int&gt; **encodeNamedImage**(Image image, String name);<br>
   _Identify the format of the image and encode it with the appropriate encoder._<br>
   - **image**: The image to encode.<br>
-  - **name**: The name of the image, used to derive the format to encode with from the extension.
+  - **name**: The name of the image, used to derive the format to encode with from the extension.<br>
   Returns: the encoded bytes.
   
 - List&lt;int&gt; **encodePng**(Image image, {int level: 6});<br>
   _Encode an image with the PNG format._<br>
   - **image**: The image to encode.<br>
-  - **level**: The compression level, in the range [0, 9] where 9 is the most compressed.
+  - **level**: The compression level, in the range [0, 9] where 9 is the most compressed.<br>
   Returns: the encoded bytes.
   
 - List&lt;int&gt; **encodeTga**(Image image);<br>

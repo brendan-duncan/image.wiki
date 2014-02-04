@@ -124,6 +124,7 @@ _Read Only:_
 - Image **copyResize**(Image src, int width, [int height = -1, int interpolation = LINEAR]);
 
   _Create a resized copy of the image.  Returns a new image._
+  -__Interpolation__: NEAREST, LINEAR, CUBIC- 
   
 - Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR}) {
 

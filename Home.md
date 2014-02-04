@@ -15,7 +15,82 @@ _Read Only:_
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 
-##Image Functions
+##Format Decoding Functions##
+
+- Image **decodeGif**(List&lt;int&gt; bytes);
+
+  _Decode a GIF formatted image._
+
+- Animation **decodeGifAnimation**(List&lt;int&gt; bytes);
+
+  _Decode an animated Gif file.  If the gif isn't animated, the animation will contain a single frame with the gif's image._
+
+- Image **decodeJpg**(List&lt;int&gt; bytes);
+
+  _Decode a JPEG formatted image._
+
+- Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);
+
+  _Identify the format of the image and decode it with the appropriate decoder._
+  
+- Image **decodePng**(List&lt;int&gt; bytes);
+
+  _Decode a PNG formatted image._
+  
+- Image **decodeTga**(List&lt;int&gt; bytes);
+
+  _Decode a Targa formatted image._
+
+- Image **decodeWebP**(List&lt;int&gt; bytes);
+
+  _Decode a WebP formatted image._
+
+- Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);
+
+  _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._
+
+
+##Format Encoding Functions##
+
+- List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});
+
+  _Encode an image with the JPEG format._
+
+- List&lt;int&gt; **encodeNamedImage**(Image image, String name);
+
+  _Identify the format of the image and encode it with the appropriate encoder._
+  
+- List&lt;int&gt; **encodePng**(Image image, {int level: 6});
+
+  _Encode an image with the PNG format._
+  
+- List&lt;int&gt; **encodeTga**(Image image);
+
+  _Encode an image with the Targa format._
+
+
+##Font / String Drawing Functions##
+
+- Image **drawChar**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
+
+  _Draw a single character with the given font._
+
+- Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
+
+  _Draw the string with the given font._
+
+- BitmapFont **readFontZip**(List&lt;int&gt; bytes);
+
+  _Load a BitmapFont from a zip file._
+  
+- BitmapFont **readFont**(String fnt, Image page);
+
+  _Load a BitmapFont from a font file and image._
+
+
+
+##Image Filter / Modification Functions##
+
 - Image **brightness**(Image src, int brightness);
 
   _Adjust the brightness of the image._
@@ -53,42 +128,6 @@ _Read Only:_
 - Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR}) {
 
   _Returns a copy of the [src] image, rotated by [angle] degrees._
-
-- Image **decodeGif**(List&lt;int&gt; bytes);
-
-  _Decode a GIF formatted image._
-
-- Animation **decodeGifAnimation**(List&lt;int&gt; bytes);
-
-  _Decode an animated Gif file.  If the gif isn't animated, the animation will contain a single frame with the gif's image._
-
-- Image **decodeJpg**(List&lt;int&gt; bytes);
-
-  _Decode a JPEG formatted image._
-
-- Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);
-
-  _Identify the format of the image and decode it with the appropriate decoder._
-  
-- Image **decodePng**(List&lt;int&gt; bytes);
-
-  _Decode a PNG formatted image._
-  
-- Image **decodeTga**(List&lt;int&gt; bytes);
-
-  _Decode a Targa formatted image._
-
-- Image **decodeWebP**(List&lt;int&gt; bytes);
-
-  _Decode a WebP formatted image._
-
-- Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);
-
-  _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._
-
-- Image **drawChar**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
-
-  _Draw a single character with the given font._
   
 - Image **drawCircle**(Image image, int x0, int y0, int radius, int color);
   
@@ -107,10 +146,6 @@ _Read Only:_
                      
   _Draw a rectangle._
   
-- Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});
-
-  _Draw the string with the given font._
-  
 - Image **dropShadow**(Image src, int hshadow, int vshadow, int blur,
                    {int shadowColor: 0x000000a0});
 
@@ -119,22 +154,6 @@ _Read Only:_
 - Image **emboss**(Image src);
 
   _Apply the Emboss convolution filter._
-
-- List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});
-
-  _Encode an image with the JPEG format._
-
-- List&lt;int&gt; **encodeNamedImage**(Image image, String name);
-
-  _Identify the format of the image and encode it with the appropriate encoder._
-  
-- List&lt;int&gt; **encodePng**(Image image, {int level: 6});
-
-  _Encode an image with the PNG format._
-  
-- List&lt;int&gt; **encodeTga**(Image image);
-
-  _Encode an image with the Targa format._
 
 - Image **fill**(Image image, int color);
 
@@ -175,14 +194,6 @@ _Read Only:_
 - Image **pixelate**(Image src, int blockSize, {int mode: PIXELATE_UPPERLEFT});
 
   _Pixelate the image._
-  
-- BitmapFont **readFontZip**(List&lt;int&gt; bytes);
-
-  _Load a BitmapFont from a zip file._
-  
-- BitmapFont **readFont**(String fnt, Image page);
-
-  _Load a BitmapFont from a font file and image._
   
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});
 

@@ -20,50 +20,42 @@ _Read Only:_
 - Image **decodeGif**(List&lt;int&gt; bytes);<br>
   _Decode a GIF formatted image._<br>
   - **bytes**: The contents of the GIF file.<br>
-  
   Returns: the decoded image.
 
 - Animation **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
   - **bytes**: The contents of the GIF file.<br>
-
   Returns: the decoded animation.
 
 - Image **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>
   - **bytes**: The contents of the JPEG file.<br>
-
   Returns: the decoded image.
 
 - Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
   _Identify the format of the image and decode it with the appropriate decoder._<br>
   - **bytes**: The contents of the image file.<br>
   - **name**: The name of the file (used to identify format from the file extension).
-
   Returns the decoded image.
   
 - Image **decodePng**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted image._<br>
   - **bytes**: The contents of the PNG file.<br>
-
   Returns: the decoded image.
   
 - Image **decodeTga**(List&lt;int&gt; bytes);<br>
   _Decode a Targa formatted image._<br>
   - **bytes**: The contents of the TGA file.<br>
-
   Returns: the decoded image.
 
 - Image **decodeWebP**(List&lt;int&gt; bytes);<br>
   _Decode a WebP formatted image._<br>
   - **bytes**: The contents of the WebP file.<br>
-
   Returns: the decoded image.
 
 - Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._<br>
   - **bytes**: The contents of the WebP file.<br>
-
   Returns: the decoded animation.
 
 
@@ -71,19 +63,26 @@ _Read Only:_
 
 - List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});<br>
   _Encode an image with the JPEG format._<br>
-  _Returns the encoded bytes._
+  - **image**: The image to encode.<br>
+  - **quality**: The JPEG quality, in the range [0, 100] where 100 is highest quality.
+  Returns: the encoded bytes.
 
 - List&lt;int&gt; **encodeNamedImage**(Image image, String name);<br>
   _Identify the format of the image and encode it with the appropriate encoder._<br>
-  _Returns the encoded bytes._
+  - **image**: The image to encode.<br>
+  - **name**: The name of the image, used to derive the format to encode with from the extension.
+  Returns: the encoded bytes.
   
 - List&lt;int&gt; **encodePng**(Image image, {int level: 6});<br>
   _Encode an image with the PNG format._<br>
-  _Returns the encoded bytes._
+  - **image**: The image to encode.<br>
+  - **level**: The compression level, in the range [0, 9] where 9 is the most compressed.
+  Returns: the encoded bytes.
   
 - List&lt;int&gt; **encodeTga**(Image image);<br>
   _Encode an image with the Targa format._<br>
-  _Returns the encoded bytes._
+  - **image**: The image to encode.<br>
+  Returns: the encoded bytes.
 
 
 ##Font / String Drawing Functions##

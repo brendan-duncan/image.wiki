@@ -8,9 +8,9 @@ _Read/Write:_
 * PNG
 * JPEG
 * TGA
+* GIF
 
 _Read Only:_
-* GIF
 * WebP
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
@@ -60,6 +60,16 @@ _Read Only:_
 
 
 ##Format Encoding Functions##
+
+- List&lt;int&gt; **encodeGif**(Image image);<br>
+  _Encode an image with the GIF format._<br>
+  - **image**: The image to encode.<br>
+  Returns: the encoded bytes.
+
+- List&lt;int&gt; **encodeGifAnimation**(Animation image);<br>
+  _Encode an animation with the animated GIF format._<br>
+  - **image**: The animation to encode.<br>
+  Returns: the encoded bytes.
 
 - List&lt;int&gt; **encodeJpg**(Image image, {int quality: 100});<br>
   _Encode an image with the JPEG format._<br>

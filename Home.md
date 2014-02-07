@@ -209,6 +209,10 @@ _Read Only:_
 - Image **pixelate**(Image src, int blockSize, {int mode: PIXELATE_UPPERLEFT});<br>
   _Pixelate the image (in place)._<br>
   _Returns the modified image._
+
+- Image **quantize**(Image src);<br>
+  _Reduces the number of colors in the image to 256._
+  _Returns the modified image._
   
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});<br>
   _Remap the color channels of an image (in place)._<br>

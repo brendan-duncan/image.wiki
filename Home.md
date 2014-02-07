@@ -211,7 +211,7 @@ _Read Only:_
   _Returns the modified image._
 
 - Image **quantize**(Image src);<br>
-  _Reduces the number of colors in the image to 256._
+  _Reduces the number of colors in the image to 256._<br>
   _Returns the modified image._
   
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});<br>

@@ -42,6 +42,11 @@ _Read Only:_
   _Decode a PNG formatted image._<br>
   - **bytes**: The contents of the PNG file.<br>
   Returns: the decoded image.
+
+- Animation **decodePngAnimation**(List&lt;int&gt; bytes);<br>
+  _Decode a PNG formatted animation. If the PNG isn't animated, the animation will contain a single frame with the PNG's image._<br>
+  - **bytes**: The contents of the PNG file.<br>
+  Returns: the decoded animation.
   
 - Image **decodeTga**(List&lt;int&gt; bytes);<br>
   _Decode a Targa formatted image._<br>

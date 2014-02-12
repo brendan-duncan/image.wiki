@@ -5,13 +5,13 @@ The image library has no dependencies on dart:io or dart:html, so you can use th
 **Supported Image Formats:**
 
 _Read/Write:_
-* PNG
+* PNG / Animated APNG
 * JPEG
+* GIF / Animated GIF
 * TGA
-* GIF
 
 _Read Only:_
-* WebP
+* WebP / Animated WebP
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 

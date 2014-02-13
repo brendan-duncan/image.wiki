@@ -233,6 +233,14 @@ _Read Only:_
   _Remap the color channels of an image (in place)._<br>
   _Returns the modified image._
 
+- Image **sepia**(Image src, {num amount: 0.8});<br>
+  _Filter the image colors using sepia tone._<br>
+  _Returns the modified image._
+
 - Image **smooth**(Image src, num w);<br>
   _Apply a smooth convolution filter to the image (in place)._<br>
+  _Returns the modified image._
+
+- Image **vignette**(Image src, {num start: 0.3, num end: 0.8, num amount: 0.8});<br>
+  _Darkens the edges of the image using a elliptical vignette filter._<br>
   _Returns the modified image._

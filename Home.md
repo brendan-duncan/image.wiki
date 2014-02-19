@@ -12,6 +12,9 @@ _Read/Write:_
 
 _Read Only:_
 * WebP / Animated WebP
+* TIFF
+
+##[API](http://brendan-duncan.github.io/#image/image)
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 

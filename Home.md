@@ -33,48 +33,48 @@ _Read Only:_
 - Animation **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
   - **bytes**: The contents of the GIF file.<br>
-  Returns: the decoded animation.
+  Returns: the decoded Animation.
 
 - Image **decodeImage**(List&lt;int&gt; bytes);<br>
   _Decode an image, determining the format of the file by analyzing the bytes._<br>
   - **bytes**: The contents of the image file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Image **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>
   - **bytes**: The contents of the JPEG file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
   _Identify the format of the image and decode it with the appropriate decoder._<br>
   - **bytes**: The contents of the image file.<br>
   - **name**: The name of the file (used to identify format from the file extension).
-  Returns the decoded image.
+  Returns the decoded Image.
   
 - Image **decodePng**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted image._<br>
   - **bytes**: The contents of the PNG file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Animation **decodePngAnimation**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted animation. If the PNG isn't animated, the animation will contain a single frame with the PNG's image._<br>
   - **bytes**: The contents of the PNG file.<br>
-  Returns: the decoded animation.
+  Returns: the decoded Animation.
   
 - Image **decodeTga**(List&lt;int&gt; bytes);<br>
   _Decode a Targa formatted image._<br>
   - **bytes**: The contents of the TGA file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Image **decodeWebP**(List&lt;int&gt; bytes);<br>
   _Decode a WebP formatted image._<br>
   - **bytes**: The contents of the WebP file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._<br>
   - **bytes**: The contents of the WebP file.<br>
-  Returns: the decoded animation.
+  Returns: the decoded Animation.
 
 
 ##Format Encoding Functions##
@@ -134,6 +134,25 @@ _Read Only:_
 
 
 ##Image Filter / Modification Functions##
+
+Most filter functions modify images in-place, and return that image to make chaining functions easier.  A few functions work on a copy of the input image, returning the modified copy.  Those functions will be prefixed with the name 'copy'.<br>
+
+- Image **adjustColor**(Image src, {int blacks, int whites, int mids,
+                  double contrast, double saturation, double brightness,
+                  double gamma, double exposure, double hue, double amount});<br>
+  _Adjust the color of the [src] image using various color transformations._<br>
+  - **src**: The image to modify.<br>
+  - **blacks**: <todo document><br>
+  - **whites**: <todo document><br>
+  - **mids**: <todo document><br>
+  - **contrast**: <todo document><br>
+  - **saturation**: Scale the saturation of the image, where saturation 1.0 is the fully saturated color and saturation 0.0 is fully unsaturated (grayscale) color.<br>
+  - **brightness**: A linear multiplier for the RGB color values, brightens (> 1) or dims (< 0) the image.  Default: 1.0.<br>
+  - **exposure**: an exponential multiplier for the RGB color values, as RGB *= pow(2, exposure). Default: 1.0.<br>
+  - **gamma**: An exponential multiplier for the RGB color values, as RGB = pow(RGB, gamma).  A gamma > 1 darkens the image, and gamma < 1 brightens the image. Default: 1.0<br>
+  - **hue**: Offset the hue of the image, specified in degrees in the range [0, 360]. Default: 0.0<br>
+  - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>
+  _Returns: The modified [src] image._<br>
 
 - Image **brightness**(Image src, int brightness);<br>
   _Adjust the brightness of the image (in place)._<br>

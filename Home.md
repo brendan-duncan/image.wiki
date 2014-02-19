@@ -142,10 +142,10 @@ Most filter functions modify images in-place, and return that image to make chai
                   double gamma, double exposure, double hue, double amount});<br>
   _Adjust the color of the [src] image using various color transformations._<br>
   - **src**: The image to modify.<br>
-  - **blacks**: <todo document><br>
-  - **whites**: <todo document><br>
-  - **mids**: <todo document><br>
-  - **contrast**: <todo document><br>
+  - **blacks**: [todo document]<br>
+  - **whites**: [todo document]<br>
+  - **mids**: [todo document]<br>
+  - **contrast**: [todo document]<br>
   - **saturation**: Scale the saturation of the image, where saturation 1.0 is the fully saturated color and saturation 0.0 is fully unsaturated (grayscale) color.<br>
   - **brightness**: A linear multiplier for the RGB color values, brightens (> 1) or dims (< 0) the image.  Default: 1.0.<br>
   - **exposure**: an exponential multiplier for the RGB color values, as RGB *= pow(2, exposure). Default: 1.0.<br>

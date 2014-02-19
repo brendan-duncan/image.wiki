@@ -20,15 +20,25 @@ _Read Only:_
 
 ##Format Decoding Functions##
 
+- Animation **decodeAnimation**(List&lt;int&gt; bytes);<br>
+  _Decode a potentially animated image, determining the format of the file by analyzing the bytes. If the image isn't animated (a JPEG image, a non-animated GIF, etc), the returned Animation will contain a single frame containing the decoded image._<br>
+  - **bytes**: The contents of the image file.<br>
+  Returns: the decoded Animation.
+
 - Image **decodeGif**(List&lt;int&gt; bytes);<br>
   _Decode a GIF formatted image._<br>
   - **bytes**: The contents of the GIF file.<br>
-  Returns: the decoded image.
+  Returns: the decoded Image.
 
 - Animation **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded animation.
+
+- Image **decodeImage**(List&lt;int&gt; bytes);<br>
+  _Decode an image, determining the format of the file by analyzing the bytes._<br>
+  - **bytes**: The contents of the image file.<br>
+  Returns: the decoded image.
 
 - Image **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>

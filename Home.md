@@ -153,6 +153,7 @@ Most filter functions modify images in-place, and return that image to make chai
   - **hue**: Offset the hue of the image, specified in degrees in the range [0, 360]. Default: 0.0<br>
   - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>
   _Returns: The modified [src] image._<br>
+  ![](http://brendan-duncan.github.io/images/adjustColor_saturation.png)
 
 - Image **brightness**(Image src, int brightness);<br>
   _Adjust the brightness of the image (in place)._<br>

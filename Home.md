@@ -273,6 +273,11 @@ Most filter functions modify images in-place, and return that image to make chai
   _Apply a smooth convolution filter to the image (in place)._<br>
   _Returns the modified image._
 
+- Image **sobel**(Image src, {double amount: 1.0});<br>
+  _Apply a sobel edge detection filter to the image (in place)._<br>
+  - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>
+  _Returns: The modified [src] image._<br>
+
 - Image **vignette**(Image src, {num start: 0.3, num end: 0.8, num amount: 0.8});<br>
   _Darkens the edges of the image using a elliptical vignette filter._<br>
   _Returns the modified image._

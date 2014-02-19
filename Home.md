@@ -20,7 +20,7 @@ _Read Only:_
 
 ##Format Decoding Functions##
 
-- Animation **decodeAnimation**(List&lt;int&gt; bytes);<br>
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeAnimation**(List&lt;int&gt; bytes);<br>
   _Decode a potentially animated image, determining the format of the file by analyzing the bytes. If the image isn't animated (a JPEG image, a non-animated GIF, etc), the returned Animation will contain a single frame containing the decoded image._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Animation.

@@ -25,7 +25,7 @@ _Read Only:_
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Animation.
 
-- Image **decodeGif**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
   _Decode a GIF formatted image._<br>
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Image.

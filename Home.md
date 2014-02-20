@@ -153,132 +153,155 @@ Most filter functions modify images in-place, and return that image to make chai
   - **hue**: Offset the hue of the image, specified in degrees in the range [0, 360]. Default: 0.0<br>
   - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>
   _Returns: The modified [src] image._<br>
-  ![](http://brendan-duncan.github.io/images/adjustColor_saturation.png =200x)
+  ![](http://brendan-duncan.github.io/images/adjustColor_saturation.png)
 
 - Image **brightness**(Image src, int brightness);<br>
   _Adjust the brightness of the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/brightness.png)
   
 - Image **bumpToNormal**(Image src, {double strength: 2.0});<br>
   _Generate a normal map from a height-field bump image._<br>
-  _Returns a new image._
+  _Returns a new image._<br>
   
 - Image **colorOffset**(Image src, int red, int green, int blue, int alpha);<br>
   _Apply an offset to the colors of the image (in place).<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/colorOffset.png)
   
 - Image **contrast**(Image src, num contrast);<br>
   _Apply the Contrast convolution filter to the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/contrast.png)
   
 - Image **convolution**(Image src, List&lt;num&gt; filter, num filterDiv, num offset);<br>
   _Apply a convolution filter to the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
   
 - Image **copyCrop**(Image src, int x, int y, int w, int h);<br>
   _Create a cropped copy of the image._<br>
-  _Returns a new image._
+  _Returns a new image._<br>
 
 - Image **copyInto**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
   _Copy an area of the src image into dst._<br>
-  _Returns a new image._
+  _Returns a new image._<br>
+  ![](http://brendan-duncan.github.io/images/copyInto.png)
   
 - Image **copyResize**(Image src, int width, [int height = -1, int interpolation = LINEAR]);<br>
   _Create a resized copy of the image._<br>
   _**Interpolation**: NEAREST, LINEAR, CUBIC_<br>
-  _Returns a new image._
+  _Returns a new image._<br>
+  ![](http://brendan-duncan.github.io/images/copyResize.png)
   
 - Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR});<br>
   _Returns a copy of the [src] image, rotated by [angle] degrees._<br>
-  _Returns a new image._
+  _Returns a new image._<br>
+  ![](http://brendan-duncan.github.io/images/rotate_45.png)
   
 - Image **drawCircle**(Image image, int x0, int y0, int radius, int color);<br>
   _Draw a circle (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
 - Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color,
                      {bool antialias: false, num thickness: 1});<br>
   _Draw a line (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
 - Image **drawPixel**(Image image, int x, int y, int color, [int opacity = 0xff]);<br>
   _Draw a single pixel into the image, applying alpha and opacity blending (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
   
 - Image **drawRect**(Image image, int x1, int y1, int x2, int y2, int color);<br>
   _Draw a rectangle (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
 - Image **dropShadow**(Image src, int hshadow, int vshadow, int blur,
                    {int shadowColor: 0x000000a0});<br>
   _Create a drop-shadow effect._<br>
-  _Returns a new image._
+  _Returns a new image._<br>
+  ![](http://brendan-duncan.github.io/images/dropShadow-5.png)
 
 - Image **emboss**(Image src);<br>
   _Apply the Emboss convolution filter (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/emboss.png)
 
 - Image **fill**(Image image, int color);<br>
   _Fill the image with the given color (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
   
 - Image **fillRect**(Image src, int x1, int y1, int x2, int y2, int color);<br>
   _Fill a rectangle with the given color (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
 
 - List&lt;int&gt; **findTrim**(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});<br>
   _Find the crop area to be used by the trim function._<br>
-  _Returns the coordinates as [x, y, width, height]._
+  _Returns the coordinates as [x, y, width, height]._<br>
 
 - Image **flip**(Image src, int mode);<br>
   _Flip the image with FLIP_HORIZONTAL, FLIP_VERTICAL, or FLIP_BOTH (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
   
 - Image **gaussianBlur**(Image src, int radius);<br>
   _Blur the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/gaussianBlur.png)
   
 - Image **grayscale**(Image src);<br>
   _Convert the colors of the image to grayscale (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/grayscale.png)
 
 - Image **invert**(Image src);<br>
   _Invert the colors of the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/invert.png)
 
 - Image **noise**(Image image, double sigma, {int type: NOISE_GAUSSIAN, Math.Random random});<br>
   _Add random noise to pixel values (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/noise_poisson.png)
 
 - Image **normalize**(Image src, int minValue, int maxValue);<br>
   _Linearly normalize the pixel values of the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/normalize.png)
   
 - Image **pixelate**(Image src, int blockSize, {int mode: PIXELATE_UPPERLEFT});<br>
   _Pixelate the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/PIXELATE_AVERAGE.png)
 
 - Image **quantize**(Image src);<br>
   _Reduces the number of colors in the image to 256._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/quantize.png)
   
 - Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});<br>
   _Remap the color channels of an image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/remapColors.png)
 
 - Image **sepia**(Image src, {num amount: 0.8});<br>
   _Filter the image colors using sepia tone._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/sepia.png)
 
 - Image **smooth**(Image src, num w);<br>
   _Apply a smooth convolution filter to the image (in place)._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/smooth.png)
 
 - Image **sobel**(Image src, {double amount: 1.0});<br>
   _Apply a sobel edge detection filter to the image (in place)._<br>
   - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>
   _Returns: The modified [src] image._<br>
+  ![](http://brendan-duncan.github.io/images/sobel.png)
 
 - Image **vignette**(Image src, {num start: 0.3, num end: 0.8, num amount: 0.8});<br>
   _Darkens the edges of the image using a elliptical vignette filter._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/vignette.png)

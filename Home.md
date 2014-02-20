@@ -121,7 +121,8 @@ _Read Only:_
 
 - Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw the string with the given font._<br>
-  _Returns the modified image._
+  _Returns the modified image._<br>
+  ![](http://brendan-duncan.github.io/images/font_zip_xml.jpg)
 
 - BitmapFont **readFontZip**(List&lt;int&gt; bytes);<br>
   _Load a BitmapFont from a zip file._<br>

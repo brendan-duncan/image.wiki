@@ -26,7 +26,7 @@ _Read Only:_
   Returns: the decoded Animation.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
-  _Decode a GIF formatted image._<br>
+  _Decode a GIF formatted image. If the GIF is animated, the first frame is returned._<br>
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Image.
 
@@ -36,7 +36,7 @@ _Read Only:_
   Returns: the decoded Animation.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
-  _Decode an image, determining the format of the file by analyzing the bytes._<br>
+  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Image.
 
@@ -46,13 +46,13 @@ _Read Only:_
   Returns: the decoded Image.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
-  _Identify the format of the image and decode it with the appropriate decoder._<br>
+  _Identify the format of the image using the file extension provided by [name], and decode it with the appropriate decoder._<br>
   - **bytes**: The contents of the image file.<br>
   - **name**: The name of the file (used to identify format from the file extension).
   Returns the decoded Image.
   
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePng**(List&lt;int&gt; bytes);<br>
-  _Decode a PNG formatted image._<br>
+  _Decode a PNG formatted image. If the PNG is animated, the first frame is decoded._<br>
   - **bytes**: The contents of the PNG file.<br>
   Returns: the decoded Image.
 
@@ -67,12 +67,12 @@ _Read Only:_
   Returns: the decoded Image.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeWebP**(List&lt;int&gt; bytes);<br>
-  _Decode a WebP formatted image._<br>
+  _Decode a WebP formatted image.  If the WebP is animated ,the first frame is decoded._<br>
   - **bytes**: The contents of the WebP file.<br>
   Returns: the decoded Image.
 
 - [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeWebPAnimation**(List&lt;int&gt; bytes);<br>
-  _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._<br>
+  _Decode an animated WebP file. If the WebP isn't animated, the animation will contain a single frame with the WebP image._<br>
   - **bytes**: The contents of the WebP file.<br>
   Returns: the decoded Animation.
 

@@ -30,48 +30,48 @@ _Read Only:_
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Image.
 
-- Animation **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Animation.
 
-- Image **decodeImage**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
   _Decode an image, determining the format of the file by analyzing the bytes._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Image.
 
-- Image **decodeJpg**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>
   - **bytes**: The contents of the JPEG file.<br>
   Returns: the decoded Image.
 
-- Image **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
   _Identify the format of the image and decode it with the appropriate decoder._<br>
   - **bytes**: The contents of the image file.<br>
   - **name**: The name of the file (used to identify format from the file extension).
   Returns the decoded Image.
   
-- Image **decodePng**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePng**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted image._<br>
   - **bytes**: The contents of the PNG file.<br>
   Returns: the decoded Image.
 
-- Animation **decodePngAnimation**(List&lt;int&gt; bytes);<br>
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodePngAnimation**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted animation. If the PNG isn't animated, the animation will contain a single frame with the PNG's image._<br>
   - **bytes**: The contents of the PNG file.<br>
   Returns: the decoded Animation.
   
-- Image **decodeTga**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeTga**(List&lt;int&gt; bytes);<br>
   _Decode a Targa formatted image._<br>
   - **bytes**: The contents of the TGA file.<br>
   Returns: the decoded Image.
 
-- Image **decodeWebP**(List&lt;int&gt; bytes);<br>
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeWebP**(List&lt;int&gt; bytes);<br>
   _Decode a WebP formatted image._<br>
   - **bytes**: The contents of the WebP file.<br>
   Returns: the decoded Image.
 
-- Animation **decodeWebPAnimation**(List&lt;int&gt; bytes);<br>
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeWebPAnimation**(List&lt;int&gt; bytes);<br>
   _Decode an animated WebP file.  If the webp isn't animated, the animation will contain a single frame with the webp's image._<br>
   - **bytes**: The contents of the WebP file.<br>
   Returns: the decoded Animation.

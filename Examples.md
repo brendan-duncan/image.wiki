@@ -50,6 +50,25 @@
       }
     }
 
+**Read and Write an Image from/to a Canvas element**
+
+    import 'dart:html' as Html;
+    import 'package:image/image.dart';
+
+    // The returned Image will be accessing the data of the canvas directly, so any changes you
+    // make to the pixels of Image will apply to the canvas.
+    Image getImageFromCanvas(Html.CanvasElement canvas) {
+      var imageData = c.context2D.getImageData(0, 0, canvas.width, canvas.height);
+      return new Image.fromBytes(canvas.width, canvas.height, imageData.data);
+    }
+
+    void setCanvasImage(Html.CanvasElement canvas, Image image) {
+      var imageData = canvas.context2D.createImageData(image.width, image.height);
+      imageData.data.setRange(0, imageData.data.length, image.getBytes());
+      // Draw the buffer onto the canvas.
+      canvas.context2D.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.context2D.putImageData(imageData, 0, 0);
+    }
 
 **Create an image, draw some text, save it as a png**
 

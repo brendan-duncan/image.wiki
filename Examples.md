@@ -55,6 +55,7 @@
     import 'dart:html' as Html;
     import 'package:image/image.dart';
 
+    // Read a Canvas into an Image.
     // The returned Image will be accessing the data of the canvas directly, so any changes you
     // make to the pixels of Image will apply to the canvas.
     Image getImageFromCanvas(Html.CanvasElement canvas) {
@@ -62,6 +63,7 @@
       return new Image.fromBytes(canvas.width, canvas.height, imageData.data);
     }
 
+    // Draw an Image onto a Canvas.
     void setCanvasImage(Html.CanvasElement canvas, Image image) {
       var imageData = canvas.context2D.createImageData(image.width, image.height);
       imageData.data.setRange(0, imageData.data.length, image.getBytes());

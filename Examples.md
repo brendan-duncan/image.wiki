@@ -14,6 +14,43 @@
             ..writeAsBytesSync(encodePng(thumbnail));
     }
 
+**Convert all WebP images on a page to PNG so that browsers lacking WebP can view them**
+
+    import 'dart:html' as Html;
+    import 'package:crypto/crypto.dart';
+    import 'package:image/image.dart';
+
+    void main() {
+      var images = Html.querySelectorAll('img');
+
+      for (var img in images) {
+        if (img.src.toLowerCase().endsWith('.webp')) {
+          // Since the browser might not have decoded the image, use an HttpRequest to get the image
+          // data, convert it to binary, decode the WebP using the image library, re-encode it to
+          // PNG, base64 encode the PNG, and replace the img src with a data URL.
+          var req = new Html.HttpRequest();
+          req.open('GET', img.src);
+          req.overrideMimeType('text\/plain; charset=x-user-defined');
+          req.onLoadEnd.listen((e) {
+            if (req.status == 200) {
+              // convert the responseText to a byte list.
+              var bytes = req.responseText.split('').map((e){
+                return new String.fromCharCode(e.codeUnitAt(0) & 0xff);
+              }).join('').codeUnits;
+
+              var image = decodeWebP(bytes);
+              var png = encodePng(image);
+
+              var png64 = CryptoUtils.bytesToBase64(png);
+              img.src = 'data:image/png;base64,${png64}';
+            }
+          });
+          req.send('');
+        }
+      }
+    }
+
+
 **Create an image, draw some text, save it as a png**
 
     import 'dart:io' as Io;

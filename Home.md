@@ -18,6 +18,8 @@ _Read Only:_
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 
+##[Filter Test](http://brendan-duncan.github.io/filterlab/filter_lab.html)
+
 ##Format Decoding Functions##
 
 - [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeAnimation**(List&lt;int&gt; bytes);<br>

@@ -75,7 +75,6 @@
       var imageData = canvas.context2D.createImageData(image.width, image.height);
       imageData.data.setRange(0, imageData.data.length, image.getBytes());
       // Draw the buffer onto the canvas.
-      canvas.context2D.clearRect(0, 0, canvas.width, canvas.height);
       canvas.context2D.putImageData(imageData, 0, 0);
     }
 

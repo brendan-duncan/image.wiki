@@ -59,7 +59,7 @@
     // The returned Image will be accessing the data of the canvas directly, so any changes you
     // make to the pixels of Image will apply to the canvas.
     Image getImageFromCanvas(Html.CanvasElement canvas) {
-      var imageData = c.context2D.getImageData(0, 0, canvas.width, canvas.height);
+      var imageData = canvas.context2D.getImageData(0, 0, canvas.width, canvas.height);
       return new Image.fromBytes(canvas.width, canvas.height, imageData.data);
     }
 

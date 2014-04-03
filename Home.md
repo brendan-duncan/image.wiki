@@ -22,6 +22,7 @@ _Read Only:_
 
 ##Format Decoding Functions##
 
+*Generic Decoding Function*
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
   _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>
   - **bytes**: The contents of the image file.<br>
@@ -38,6 +39,7 @@ _Read Only:_
   - **name**: The name of the file (used to identify format from the file extension).
   Returns the decoded Image.
 
+*Format-Specific Decoding Functions*
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
   _Decode a GIF formatted image. If the GIF is animated, the first frame is returned._<br>
   - **bytes**: The contents of the GIF file.<br>
@@ -62,7 +64,12 @@ _Read Only:_
   _Decode a PNG formatted animation. If the PNG isn't animated, the animation will contain a single frame with the PNG's image._<br>
   - **bytes**: The contents of the PNG file.<br>
   Returns: the decoded Animation.
-  
+
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePsd**(List&lt;int&gt; bytes);<br>
+  _Decode a Photoshop PSD formatted image._<br>
+  - **bytes**: The contents of the PSD file.<br>
+  Returns: the decoded Image.
+
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeTga**(List&lt;int&gt; bytes);<br>
   _Decode a Targa formatted image._<br>
   - **bytes**: The contents of the TGA file.<br>
@@ -80,7 +87,14 @@ _Read Only:_
 
 
 ##Format Encoding Functions##
+*Generic Encoding Functions*
+- List&lt;int&gt; **encodeNamedImage**(Image image, String name);<br>
+  _Identify the format of the image and encode it with the appropriate encoder._<br>
+  - **image**: The image to encode.<br>
+  - **name**: The name of the image, used to derive the format to encode with from the extension.<br>
+  Returns: the encoded bytes.
 
+*Format-Specific Encoding Functions*
 - List&lt;int&gt; **encodeGif**(Image image);<br>
   _Encode an image with the GIF format._<br>
   - **image**: The image to encode.<br>
@@ -95,12 +109,6 @@ _Read Only:_
   _Encode an image with the JPEG format._<br>
   - **image**: The image to encode.<br>
   - **quality**: The JPEG quality, in the range [0, 100] where 100 is highest quality.<br>
-  Returns: the encoded bytes.
-
-- List&lt;int&gt; **encodeNamedImage**(Image image, String name);<br>
-  _Identify the format of the image and encode it with the appropriate encoder._<br>
-  - **image**: The image to encode.<br>
-  - **name**: The name of the image, used to derive the format to encode with from the extension.<br>
   Returns: the encoded bytes.
   
 - List&lt;int&gt; **encodePng**(Image image, {int level: 6});<br>

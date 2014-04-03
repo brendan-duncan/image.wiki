@@ -4,7 +4,7 @@
     import 'package:image/image.dart';
     void main() {
       // Read a jpeg image from file.
-      Image image = decodeJpg(new Io.File('test.jpg').readAsBytesSync());
+      Image image = decodeImage(new Io.File('test.jpg').readAsBytesSync());
 
       // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
       Image thumbnail = copyResize(image, 120);
@@ -38,7 +38,7 @@
                 return new String.fromCharCode(e.codeUnitAt(0) & 0xff);
               }).join('').codeUnits;
 
-              var image = decodeWebP(bytes);
+              var image = decodeImage(bytes);
               var png = encodePng(image);
 
               var png64 = CryptoUtils.bytesToBase64(png);
@@ -122,7 +122,7 @@
     import 'package:image/image.dart';
     void main() {
       List<int> bytes = new Io.File('BladeRunner.webp').readAsBytesSync();
-      Animation anim = new WebPDecoder().decodeAnimation(bytes);
+      Animation anim = decodeWebPAnimation(bytes);
       for (int i = 0; i < anim.numFrames; ++i) {
         AnimationFrame frame = anim[i];
         new Io.File('BladeRunner_$i.png')
@@ -144,7 +144,7 @@
           continue;
         }
         List<int> bytes = f.readBytesSync();
-        Image image = decodeNamedImage(bytes, f.path);
+        Image image = decodeImage(bytes);
         if (image == null) {
           continue;
         }

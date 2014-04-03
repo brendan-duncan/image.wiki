@@ -22,10 +22,21 @@ _Read Only:_
 
 ##Format Decoding Functions##
 
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
+  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>
+  - **bytes**: The contents of the image file.<br>
+  Returns: the decoded Image.
+
 - [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeAnimation**(List&lt;int&gt; bytes);<br>
   _Decode a potentially animated image, determining the format of the file by analyzing the bytes. If the image isn't animated (a JPEG image, a non-animated GIF, etc), the returned Animation will contain a single frame containing the decoded image._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Animation.
+
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
+  _Identify the format of the image using the file extension provided by [name], and decode it with the appropriate decoder._<br>
+  - **bytes**: The contents of the image file.<br>
+  - **name**: The name of the file (used to identify format from the file extension).
+  Returns the decoded Image.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
   _Decode a GIF formatted image. If the GIF is animated, the first frame is returned._<br>
@@ -37,21 +48,10 @@ _Read Only:_
   - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Animation.
 
-- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
-  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>
-  - **bytes**: The contents of the image file.<br>
-  Returns: the decoded Image.
-
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>
   - **bytes**: The contents of the JPEG file.<br>
   Returns: the decoded Image.
-
-- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
-  _Identify the format of the image using the file extension provided by [name], and decode it with the appropriate decoder._<br>
-  - **bytes**: The contents of the image file.<br>
-  - **name**: The name of the file (used to identify format from the file extension).
-  Returns the decoded Image.
   
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePng**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted image. If the PNG is animated, the first frame is decoded._<br>

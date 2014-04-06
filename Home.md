@@ -22,6 +22,8 @@ _Read Only:_
 
 ##Format Decoding Functions##
 
+**The following functions provide a high level interface for decoding images. You can also use the format specific Decoder classes to access format-specific data.**
+
 *Generic Decoding Function*
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
   _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>

@@ -7,12 +7,14 @@ The image library has no dependencies on dart:io or dart:html, so you can use th
 _Read/Write:_
 * PNG / Animated APNG
 * JPEG
+* Targa
 * GIF / Animated GIF
-* TGA
 
 _Read Only:_
 * WebP / Animated WebP
 * TIFF
+* Photoshop PSD
+* OpenEXR
 
 ##[API](http://brendan-duncan.github.io/#image/image)
 

@@ -129,9 +129,14 @@ _Read Only:_
 
 ##Font / String Drawing Functions##
 
-- Image **drawChar**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
+- Image **drawChar**(Image dst, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw a single character with the given font._<br>
   _Returns the modified image._
+
+- Image **drawImage**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
+  _Draw the src image onto dst._<br>
+  _Returns the modified dst image._<br>
+  ![](http://brendan-duncan.github.io/images/copyInto.png)
 
 - Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw the string with the given font._<br>
@@ -199,7 +204,7 @@ Most filter functions modify images in-place, and return that image to make chai
 
 - Image **copyInto**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
   _Copy an area of the src image into dst._<br>
-  _Returns a new image._<br>
+  _Returns the modified dst image._<br>
   ![](http://brendan-duncan.github.io/images/copyInto.png)
   
 - Image **copyResize**(Image src, int width, [int height = -1, int interpolation = LINEAR]);<br>

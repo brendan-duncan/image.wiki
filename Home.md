@@ -133,11 +133,6 @@ _Read Only:_
   _Draw a single character with the given font._<br>
   _Returns the modified image._
 
-- Image **drawImage**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
-  _Draw the src image onto dst._<br>
-  _Returns the modified dst image._<br>
-  ![](http://brendan-duncan.github.io/images/copyInto.png)
-
 - Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw the string with the given font._<br>
   _Returns the modified image._<br>
@@ -223,6 +218,11 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
+- Image **drawImage**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
+  _Draw the src image onto dst._<br>
+  _Returns the modified dst image._<br>
+  ![](http://brendan-duncan.github.io/images/copyInto.png)
+
 - Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color,
                      {bool antialias: false, num thickness: 1});<br>
   _Draw a line (in place)._<br>

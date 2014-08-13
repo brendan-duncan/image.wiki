@@ -16,7 +16,7 @@ _Read Only:_
 * Photoshop PSD
 * OpenEXR
 
-##[API](http://brendan-duncan.github.io/#image/image)
+##[API](http://www.dartdocs.org/documentation/image/latest/index.html)
 
 ##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 

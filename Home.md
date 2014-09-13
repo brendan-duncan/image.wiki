@@ -136,6 +136,8 @@ _Read Only:_
 - Image **drawString**(Image image, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw the string with the given font._<br>
   _Returns the modified image._<br>
+  Example, draw the string "Hello" starting at pixel 50,50, using the built-in 24-pt Arial font:<br>
+  _drawString(image, arial_24, 50, 50, "Hello");_<br>
   ![](http://brendan-duncan.github.io/images/font_zip_xml.jpg)
 
 - BitmapFont **readFontZip**(List&lt;int&gt; bytes);<br>

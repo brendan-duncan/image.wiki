@@ -16,13 +16,13 @@ _Read Only:_
 * Photoshop PSD
 * OpenEXR
 
-##[API](http://www.dartdocs.org/documentation/image/latest/index.html)
+## [API](http://www.dartdocs.org/documentation/image/latest/index.html)
 
-##[Examples](https://github.com/brendan-duncan/image/wiki/Examples)
+## [Examples](https://github.com/brendan-duncan/image/wiki/Examples)
 
-##[Filter Test](http://brendan-duncan.github.io/filterlab/filter_lab.html)
+## [Filter Test](http://brendan-duncan.github.io/filterlab/filter_lab.html)
 
-##Format Decoding Functions##
+## Format Decoding Functions
 
 **The following functions provide a high level interface for decoding images. You can also use the format specific Decoder classes to access format-specific data.**
 
@@ -90,7 +90,7 @@ _Read Only:_
   Returns: the decoded Animation.
 
 
-##Format Encoding Functions##
+## Format Encoding Functions
 *Generic Encoding Functions*
 - List&lt;int&gt; **encodeNamedImage**(Image image, String name);<br>
   _Identify the format of the image and encode it with the appropriate encoder._<br>
@@ -127,7 +127,7 @@ _Read Only:_
   Returns: the encoded bytes.
 
 
-##Font / String Drawing Functions##
+## Font / String Drawing Functions
 
 - Image **drawChar**(Image dst, BitmapFont font, int x, int y, String string, {int color: 0xffffffff});<br>
   _Draw a single character with the given font._<br>
@@ -150,7 +150,7 @@ _Read Only:_
 
 
 
-##Image Filter / Modification Functions##
+## Image Filter / Modification Functions
 
 Most filter functions modify images in-place, and return that image to make chaining functions easier.  A few functions work on a copy of the input image, returning the modified copy.  Those functions will be prefixed with the name 'copy'.<br>
 

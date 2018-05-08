@@ -1,5 +1,5 @@
 **Load a jpeg, resize it, and save it as a png**
-
+```dart
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main() {
@@ -13,9 +13,9 @@
       new Io.File('out/thumbnail-test.png')
             ..writeAsBytesSync(encodePng(thumbnail));
     }
-
+```
 **Convert all WebP images on a page to PNG so that browsers lacking WebP can view them**
-
+```dart
     import 'dart:html' as Html;
     import 'package:crypto/crypto.dart';
     import 'package:image/image.dart';
@@ -49,9 +49,9 @@
         }
       }
     }
-
+```
 **Read an Image from a Canvas element**
-
+```dart
     import 'dart:html' as Html;
     import 'package:image/image.dart';
 
@@ -62,10 +62,10 @@
       var imageData = canvas.context2D.getImageData(0, 0, canvas.width, canvas.height);
       return new Image.fromBytes(canvas.width, canvas.height, imageData.data);
     }
-
+```
 
 **Write an Image to a Canvas element**
-
+```dart
     import 'dart:html' as Html;
     import 'package:image/image.dart';
 
@@ -77,10 +77,10 @@
       // Draw the buffer onto the canvas.
       canvas.context2D.putImageData(imageData, 0, 0);
     }
-
+```
 
 **Create an image, draw some text, save it as a png**
-
+```dart
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main() {
@@ -106,18 +106,18 @@
       new Io.File('test.png')
             ..writeAsBytesSync(png);
     }
-
+```
 **Map the grayscale of the image to its alpha channel**
-
+```dart
     Image grayscaleAlpha(Image image) {
         // Make sure the image is in RGBA format.
         image.format = Image.RGBA;
         // Map the LUMINANCE (grayscale) of the image to the alpha channel.
         return remapColors(image, alpha: LUMINANCE);
     }
-
+```
 **Save the frames from a WebP animation to PNG files**
-
+```dart
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main() {
@@ -129,9 +129,9 @@
               ..writeAsBytesSync(encodePng(frame.image));
       }
     }
-
+```
 **Load a directory of images, auto-trim the first image, and apply the trim to all subsequent images.**
-
+```dart
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main(List<String> argv) {
@@ -156,3 +156,4 @@
         new Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
       }
     }
+```

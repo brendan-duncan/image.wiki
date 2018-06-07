@@ -1,54 +1,88 @@
+**Load and process an image in a separate isolate thread**
+```dart
+import 'dart:io';
+import 'dart:isolate';
+import 'package:image/image.dart';
+
+class DecodeParam {
+  final File file;
+  final SendPort sendPort;
+  DecodeParam(this.file, this.sendPort);
+}
+
+void decode(DecodeParam param) {
+  // Read an image from file (webp in this case).
+  // decodeImage will identify the format of the image and use the appropriate
+  // decoder.
+  Image image = decodeImage(param.file.readAsBytesSync());
+  // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
+  Image thumbnail = gaussianBlur(copyResize(image, 120), 5);
+  param.sendPort.send(thumbnail);
+}
+
+// Decode and process an image file in a separate thread (isolate) to avoid
+// stalling the main UI thread.
+void main() async {
+  ReceivePort receivePort = new ReceivePort();
+
+  await Isolate.spawn(decode,
+      new DecodeParam(new File('test.webp'), receivePort.sendPort));
+
+  // Get the processed image from the isolate.
+  Image image = await receivePort.first;
+
+  new File('thumbnail.png').writeAsBytesSync(encodePng(image));
+}
+```
 **Load a jpeg, resize it, and save it as a png**
 ```dart
-    import 'dart:io' as Io;
-    import 'package:image/image.dart';
-    void main() {
-      // Read a jpeg image from file.
-      Image image = decodeImage(new Io.File('test.jpg').readAsBytesSync());
+import 'dart:io';
+import 'package:image/image.dart';
+void main() {
+  // Read a jpeg image from file.
+  Image image = decodeImage(new File('test.jpg').readAsBytesSync());
 
-      // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
-      Image thumbnail = copyResize(image, 120);
+  // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
+  Image thumbnail = copyResize(image, 120);
     
-      // Save the thumbnail as a PNG.
-      new Io.File('out/thumbnail-test.png')
-            ..writeAsBytesSync(encodePng(thumbnail));
-    }
+  // Save the thumbnail as a PNG.
+  new File('out/thumbnail-test.png')..writeAsBytesSync(encodePng(thumbnail));
+}
 ```
 **Convert all WebP images on a page to PNG so that browsers lacking WebP can view them**
 ```dart
-    import 'dart:html' as Html;
-    import 'package:crypto/crypto.dart';
-    import 'package:image/image.dart';
+import 'dart:html' as Html;
+import 'package:crypto/crypto.dart';
+import 'package:image/image.dart';
+void main() {
+  var images = Html.querySelectorAll('img');
 
-    void main() {
-      var images = Html.querySelectorAll('img');
+  for (var img in images) {
+    if (img.src.toLowerCase().endsWith('.webp')) {
+      // Since the browser might not have decoded the image, use an HttpRequest to get the image
+      // data, convert it to binary, decode the WebP using the image library, re-encode it to
+      // PNG, base64 encode the PNG, and replace the img src with a data URL.
+      var req = new Html.HttpRequest();
+      req.open('GET', img.src);
+      req.overrideMimeType('text\/plain; charset=x-user-defined');
+      req.onLoadEnd.listen((e) {
+        if (req.status == 200) {
+          // convert the responseText to a byte list.
+          var bytes = req.responseText.split('').map((e){
+            return new String.fromCharCode(e.codeUnitAt(0) & 0xff);
+          }).join('').codeUnits;
 
-      for (var img in images) {
-        if (img.src.toLowerCase().endsWith('.webp')) {
-          // Since the browser might not have decoded the image, use an HttpRequest to get the image
-          // data, convert it to binary, decode the WebP using the image library, re-encode it to
-          // PNG, base64 encode the PNG, and replace the img src with a data URL.
-          var req = new Html.HttpRequest();
-          req.open('GET', img.src);
-          req.overrideMimeType('text\/plain; charset=x-user-defined');
-          req.onLoadEnd.listen((e) {
-            if (req.status == 200) {
-              // convert the responseText to a byte list.
-              var bytes = req.responseText.split('').map((e){
-                return new String.fromCharCode(e.codeUnitAt(0) & 0xff);
-              }).join('').codeUnits;
+          var image = decodeImage(bytes);
+          var png = encodePng(image);
 
-              var image = decodeImage(bytes);
-              var png = encodePng(image);
-
-              var png64 = CryptoUtils.bytesToBase64(png);
-              img.src = 'data:image/png;base64,${png64}';
-            }
-          });
-          req.send('');
+          var png64 = CryptoUtils.bytesToBase64(png);
+          img.src = 'data:image/png;base64,${png64}';
         }
-      }
+      });
+      req.send('');
     }
+  }
+}
 ```
 **Read an Image from a Canvas element**
 ```dart

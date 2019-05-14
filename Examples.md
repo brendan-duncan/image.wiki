@@ -4,13 +4,13 @@ import 'dart:io';
 import 'package:image/image.dart';
 void main() {
   // Read a jpeg image from file.
-  Image image = decodeImage(new File('test.jpg').readAsBytesSync());
+  Image image = decodeImage(File('test.jpg').readAsBytesSync());
 
   // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
   Image thumbnail = copyResize(image, width: 120);
     
   // Save the thumbnail as a PNG.
-  new File('out/thumbnail-test.png')..writeAsBytesSync(encodePng(thumbnail));
+  File('out/thumbnail-test.png')..writeAsBytesSync(encodePng(thumbnail));
 }
 ```
 **Convert all WebP images on a page to PNG so that browsers lacking WebP can view them**
@@ -26,14 +26,14 @@ void main() {
       // Since the browser might not have decoded the image, use an HttpRequest to get the image
       // data, convert it to binary, decode the WebP using the image library, re-encode it to
       // PNG, base64 encode the PNG, and replace the img src with a data URL.
-      var req = new Html.HttpRequest();
+      var req = Html.HttpRequest();
       req.open('GET', img.src);
       req.overrideMimeType('text\/plain; charset=x-user-defined');
       req.onLoadEnd.listen((e) {
         if (req.status == 200) {
           // convert the responseText to a byte list.
           var bytes = req.responseText.split('').map((e){
-            return new String.fromCharCode(e.codeUnitAt(0) & 0xff);
+            return String.fromCharCode(e.codeUnitAt(0) & 0xff);
           }).join('').codeUnits;
 
           var image = decodeImage(bytes);
@@ -58,7 +58,8 @@ void main() {
     // make to the pixels of Image will apply to the canvas.
     Image getImageFromCanvas(Html.CanvasElement canvas) {
       var imageData = canvas.context2D.getImageData(0, 0, canvas.width, canvas.height);
-      return new Image.fromBytes(canvas.width, canvas.height, imageData.data, format: Format.rgba);
+      return Image.fromBytes(canvas.width, canvas.height, imageData.data, 
+                             format: Format.rgba);
     }
 ```
 
@@ -83,7 +84,7 @@ void main() {
     import 'package:image/image.dart';
     void main() {
       // Create an image
-      Image image = new Image(320, 240);
+      Image image = Image(320, 240);
       
       // Fill it with a solid color (blue)
       fill(image, getColor(0, 0, 255));
@@ -101,7 +102,7 @@ void main() {
       List<int> png = encodePng(image);
       
       // Save it to disk
-      new Io.File('test.png')
+      Io.File('test.png')
             ..writeAsBytesSync(png);
     }
 ```
@@ -119,11 +120,11 @@ void main() {
     import 'dart:io' as Io;
     import 'package:image/image.dart';
     void main() {
-      List<int> bytes = new Io.File('BladeRunner.webp').readAsBytesSync();
+      List<int> bytes = Io.File('BladeRunner.webp').readAsBytesSync();
       Animation anim = decodeWebPAnimation(bytes);
       for (int i = 0; i < anim.numFrames; ++i) {
         AnimationFrame frame = anim[i];
-        new Io.File('BladeRunner_$i.png')
+        Io.File('BladeRunner_$i.png')
               ..writeAsBytesSync(encodePng(frame.image));
       }
     }
@@ -134,7 +135,7 @@ void main() {
     import 'package:image/image.dart';
     void main(List<String> argv) {
       String path = argv[0];
-      Io.Directory dir = new Io.Directory(path);
+      Io.Directory dir = Io.Directory(path);
       List files = dir.listSync();
       List<int> trimRect;
       for (var f in files) {
@@ -151,8 +152,8 @@ void main() {
         }
         Image trimmed = copyCrop(image, trimRect[0], trimRect[1], 
                                  trimRect[2], trimRect[3]);
-        String name = f.path.split(new RegExp(r'(/|\\)')).last;
-        new Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
+        String name = f.path.split(RegExp(r'(/|\\)')).last;
+        Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
       }
     }
 ```
@@ -181,14 +182,14 @@ void decode(DecodeParam param) {
 // Decode and process an image file in a separate thread (isolate) to avoid
 // stalling the main UI thread.
 void main() async {
-  ReceivePort receivePort = new ReceivePort();
+  ReceivePort receivePort = ReceivePort();
 
   await Isolate.spawn(decode,
-      new DecodeParam(new File('test.webp'), receivePort.sendPort));
+      DecodeParam(File('test.webp'), receivePort.sendPort));
 
   // Get the processed image from the isolate.
   Image image = await receivePort.first;
 
-  new File('thumbnail.png').writeAsBytesSync(encodePng(image));
+  File('thumbnail.png').writeAsBytesSync(encodePng(image));
 }
 ```

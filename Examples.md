@@ -58,7 +58,7 @@ void main() {
     // make to the pixels of Image will apply to the canvas.
     Image getImageFromCanvas(Html.CanvasElement canvas) {
       var imageData = canvas.context2D.getImageData(0, 0, canvas.width, canvas.height);
-      return new Image.fromBytes(canvas.width, canvas.height, imageData.data);
+      return new Image.fromBytes(canvas.width, canvas.height, imageData.data, format: Format.rgba);
     }
 ```
 
@@ -71,7 +71,7 @@ void main() {
     // copied to the Canvas.
     void drawImageOntoCanvas(Html.CanvasElement canvas, Image image) {
       var imageData = canvas.context2D.createImageData(image.width, image.height);
-      imageData.data.setRange(0, imageData.data.length, image.getBytes());
+      imageData.data.setRange(0, imageData.data.length, image.getBytes(format: Format.rgba));
       // Draw the buffer onto the canvas.
       canvas.context2D.putImageData(imageData, 0, 0);
     }

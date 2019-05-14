@@ -149,7 +149,8 @@ void main() {
         if (trimRect == null) {
           trimRect = findTrim(image, mode: TRIM_TRANSPARENT);
         }
-        Image trimmed = copyCrop(image, trimRect[0], trimRect[1], trimRect[2], trimRect[3]);
+        Image trimmed = copyCrop(image, trimRect[0], trimRect[1], 
+                                 trimRect[2], trimRect[3]);
         String name = f.path.split(new RegExp(r'(/|\\)')).last;
         new Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
       }

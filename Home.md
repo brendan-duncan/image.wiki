@@ -204,13 +204,14 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified dst image._<br>
   ![](http://brendan-duncan.github.io/images/copyInto.png)
   
-- Image **copyResize**(Image src, int width, [int height = -1, int interpolation = LINEAR]);<br>
+- Image **copyResize**(Image src, {int width = -1, int height = -1, Interpolation interpolation = Interpolation.nearest});<br>
   _Create a resized copy of the image._<br>
-  _**Interpolation**: NEAREST, LINEAR, CUBIC_<br>
+  _If width or height are -1, it will be calculated by maintaining the aspect ratio of the original image._<br>
+  _**Interpolation**: nearest, linear, cubic_<br>
   _Returns a new image._<br>
   ![](http://brendan-duncan.github.io/images/copyResize.png)
   
-- Image **copyRotate**(Image src, num angle, {int interpolation: LINEAR});<br>
+- Image **copyRotate**(Image src, num angle, {Interpolation interpolation = Interpolation.nearest});<br>
   _Returns a copy of the [src] image, rotated by [angle] degrees._<br>
   _Returns a new image._<br>
   ![](http://brendan-duncan.github.io/images/rotate_45.png)
@@ -226,7 +227,7 @@ Most filter functions modify images in-place, and return that image to make chai
   ![](http://brendan-duncan.github.io/images/copyInto.png)
 
 - Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color,
-                     {bool antialias: false, num thickness: 1});<br>
+                     {bool antialias = false, num thickness = 1});<br>
   _Draw a line (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/drawShapes.png)
@@ -241,7 +242,7 @@ Most filter functions modify images in-place, and return that image to make chai
   ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
 - Image **dropShadow**(Image src, int hshadow, int vshadow, int blur,
-                   {int shadowColor: 0x000000a0});<br>
+                   {int shadowColor = 0x000000a0});<br>
   _Create a drop-shadow effect._<br>
   _Returns a new image._<br>
   ![](http://brendan-duncan.github.io/images/dropShadow-5.png)
@@ -259,7 +260,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Fill a rectangle with the given color (in place)._<br>
   _Returns the modified image._<br>
 
-- List&lt;int&gt; **findTrim**(Image src, {int mode: TRIM_TRANSPARENT, sides: TRIM_ALL});<br>
+- List&lt;int&gt; **findTrim**(Image src, {int mode = TRIM_TRANSPARENT, sides = TRIM_ALL});<br>
   _Find the crop area to be used by the trim function._<br>
   _Returns the coordinates as [x, y, width, height]._<br>
 
@@ -282,7 +283,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/invert.png)
 
-- Image **noise**(Image image, double sigma, {int type: NOISE_GAUSSIAN, Math.Random random});<br>
+- Image **noise**(Image image, double sigma, {int type = NOISE_GAUSSIAN, Math.Random random});<br>
   _Add random noise to pixel values (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/noise_poisson.png)
@@ -292,7 +293,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/normalize.png)
   
-- Image **pixelate**(Image src, int blockSize, {int mode: PIXELATE_UPPERLEFT});<br>
+- Image **pixelate**(Image src, int blockSize, {int mode = PIXELATE_UPPERLEFT});<br>
   _Pixelate the image (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/PIXELATE_AVERAGE.png)

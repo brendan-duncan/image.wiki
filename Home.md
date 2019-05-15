@@ -28,7 +28,7 @@ _Read Only:_
 
 *Generic Decoding Function*
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
-  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded._<br>
+  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded. Because this function has to determine the format of the image before it can decode it, it is preferable to use a format specific decoding function, such as decodeJpg, if you know what the format is._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Image.
 

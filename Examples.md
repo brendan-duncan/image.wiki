@@ -10,7 +10,7 @@ void main() {
   Image thumbnail = copyResize(image, width: 120);
     
   // Save the thumbnail as a PNG.
-  File('out/thumbnail-test.png')..writeAsBytesSync(encodePng(thumbnail));
+  File('out/thumbnail-test.png').writeAsBytesSync(encodePng(thumbnail));
 }
 ```
 **Convert all WebP images on a page to PNG so that browsers lacking WebP can view them**
@@ -80,7 +80,7 @@ void main() {
 
 **Create an image, draw some text, save it as a png**
 ```dart
-    import 'dart:io' as Io;
+    import 'dart:io';
     import 'package:image/image.dart';
     void main() {
       // Create an image
@@ -102,8 +102,7 @@ void main() {
       List<int> png = encodePng(image);
       
       // Save it to disk
-      Io.File('test.png')
-            ..writeAsBytesSync(png);
+      File('test.png').writeAsBytesSync(png);
     }
 ```
 **Map the grayscale of the image to its alpha channel**
@@ -117,29 +116,28 @@ void main() {
 ```
 **Save the frames from a WebP animation to PNG files**
 ```dart
-    import 'dart:io' as Io;
+    import 'dart:io';
     import 'package:image/image.dart';
     void main() {
-      List<int> bytes = Io.File('BladeRunner.webp').readAsBytesSync();
+      List<int> bytes = File('BladeRunner.webp').readAsBytesSync();
       Animation anim = decodeWebPAnimation(bytes);
       for (int i = 0; i < anim.numFrames; ++i) {
         AnimationFrame frame = anim[i];
-        Io.File('BladeRunner_$i.png')
-              ..writeAsBytesSync(encodePng(frame.image));
+        File('BladeRunner_$i.png').writeAsBytesSync(encodePng(frame.image));
       }
     }
 ```
 **Load a directory of images, auto-trim the first image, and apply the trim to all subsequent images.**
 ```dart
-    import 'dart:io' as Io;
+    import 'dart:io';
     import 'package:image/image.dart';
     void main(List<String> argv) {
       String path = argv[0];
-      Io.Directory dir = Io.Directory(path);
+      Directory dir = Directory(path);
       List files = dir.listSync();
       List<int> trimRect;
       for (var f in files) {
-        if (f is! Io.File) {
+        if (f is! File) {
           continue;
         }
         List<int> bytes = f.readBytesSync();
@@ -148,12 +146,12 @@ void main() {
           continue;
         }
         if (trimRect == null) {
-          trimRect = findTrim(image, mode: TRIM_TRANSPARENT);
+          trimRect = findTrim(image, mode: TrimMode.transparent);
         }
         Image trimmed = copyCrop(image, trimRect[0], trimRect[1], 
                                  trimRect[2], trimRect[3]);
         String name = f.path.split(RegExp(r'(/|\\)')).last;
-        Io.File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
+        File('$path/trimmed-$name').writeBytesSync(encodeNamedImage(image, f.path));
       }
     }
 ```

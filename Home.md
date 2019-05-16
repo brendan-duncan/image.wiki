@@ -28,7 +28,7 @@ _Read Only:_
 
 *Generic Decoding Function*
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeImage**(List&lt;int&gt; bytes);<br>
-  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded. Because this function has to determine the format of the image before it can decode it, it is preferable to use a format specific decoding function, such as decodeJpg, if you know what the format is._<br>
+  _Decode an image, determining the format of the file by analyzing the bytes.  If the file is an animated image, the first frame is decoded. **Note:** because this function has to determine the format of the image before it can decode it, it is preferable to use a format specific decoding function, such as decodeJpg, if you know what the format is._<br>
   - **bytes**: The contents of the image file.<br>
   Returns: the decoded Image.
 
@@ -38,27 +38,24 @@ _Read Only:_
   Returns: the decoded Animation.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeNamedImage**(List&lt;int&gt; bytes, String name);<br>
-  _Identify the format of the image using the file extension provided by [name], and decode it with the appropriate decoder._<br>
+  _Identify the format of the image using the file extension provided by [name], and decode it with the appropriate decoder. For example, decodeNamedImage(imageData, 'image.jpg') will decode the image as a Jpeg._<br>
   - **bytes**: The contents of the image file.<br>
   - **name**: The name of the file (used to identify format from the file extension).
   Returns the decoded Image.
 
+- [Decoder](http://brenda-duncan.github.io/#image/image.Decoder) findDecoderForData(List<int> bytes);
+<br>
+  _Returns the Decoder that can decode the given image data._<br>
+  - **bytes**: The contents of the image file.<br>
+
+<br>
+
 *Format-Specific Decoding Functions*
-- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
-  _Decode a GIF formatted image. If the GIF is animated, the first frame is returned._<br>
-  - **bytes**: The contents of the GIF file.<br>
-  Returns: the decoded Image.
-
-- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
-  _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
-  - **bytes**: The contents of the GIF file.<br>
-  Returns: the decoded Animation.
-
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeJpg**(List&lt;int&gt; bytes);<br>
   _Decode a JPEG formatted image._<br>
   - **bytes**: The contents of the JPEG file.<br>
   Returns: the decoded Image.
-  
+
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePng**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted image. If the PNG is animated, the first frame is decoded._<br>
   - **bytes**: The contents of the PNG file.<br>
@@ -67,6 +64,16 @@ _Read Only:_
 - [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodePngAnimation**(List&lt;int&gt; bytes);<br>
   _Decode a PNG formatted animation. If the PNG isn't animated, the animation will contain a single frame with the PNG's image._<br>
   - **bytes**: The contents of the PNG file.<br>
+  Returns: the decoded Animation.
+
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeGif**(List&lt;int&gt; bytes);<br>
+  _Decode a GIF formatted image. If the GIF is animated, the first frame is returned._<br>
+  - **bytes**: The contents of the GIF file.<br>
+  Returns: the decoded Image.
+
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeGifAnimation**(List&lt;int&gt; bytes);<br>
+  _Decode an animated GIF file.  If the GIF isn't animated, the animation will contain a single frame with the GIF's image._<br>
+  - **bytes**: The contents of the GIF file.<br>
   Returns: the decoded Animation.
 
 - [Image](http://brendan-duncan.github.io/#image/image.Image) **decodePsd**(List&lt;int&gt; bytes);<br>
@@ -89,6 +96,22 @@ _Read Only:_
   - **bytes**: The contents of the WebP file.<br>
   Returns: the decoded Animation.
 
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeExr**(List&lt;int&gt; bytes, {double exposure = 1.0});<br>
+  _Decode an OpenEXR formatted image, tone-mapped using the given exposure to a low dynamic range image._<br>
+  - **bytes**: The contents of the EXR file.<br>
+  Returns: the decoded Image.
+
+- [Image](http://brendan-duncan.github.io/#image/image.Image) **decodeTiff**(List&lt;int&gt; bytes);<br>
+  _Decode a TIFF formatted image._<br>
+  - **bytes**: The contents of the TIFF file.<br>
+  Returns: the decoded Image.
+
+- [Animation](http://brendan-duncan.github.io/#image/image.Animation) **decodeTiffAnimation**(List&lt;int&gt; bytes);<br>
+  _Decode a multi-image TIFF file. If the TIFF doesn't have multiple images, the animation will contain a single image._<br>
+  - **bytes**: The contents of the TIFF file.<br>
+  Returns: the decoded Animation.
+
+<br>
 
 ## Format Encoding Functions
 *Generic Encoding Functions*
@@ -328,3 +351,4 @@ Most filter functions modify images in-place, and return that image to make chai
   _Darkens the edges of the image using a elliptical vignette filter._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/vignette.png)
+  

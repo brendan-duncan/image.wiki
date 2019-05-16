@@ -112,7 +112,7 @@ void main() {
         // Make sure the image is in RGBA format.
         image.format = Image.RGBA;
         // Map the LUMINANCE (grayscale) of the image to the alpha channel.
-        return remapColors(image, alpha: LUMINANCE);
+        return remapColors(image, alpha: Channel.luminance);
     }
 ```
 **Save the frames from a WebP animation to PNG files**

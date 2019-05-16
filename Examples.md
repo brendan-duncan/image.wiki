@@ -98,19 +98,16 @@ void main() {
       // Blur the image
       gaussianBlur(image, 10);
       
-      // Generate a PNG
-      List<int> png = encodePng(image);
-      
-      // Save it to disk
-      File('test.png').writeAsBytesSync(png);
+      // Save the image to disk as a PNG
+      File('test.png').writeAsBytesSync(encodePng(image));
     }
 ```
 **Map the grayscale of the image to its alpha channel**
 ```dart
     Image grayscaleAlpha(Image image) {
         // Make sure the image is in RGBA format.
-        image.format = Image.RGBA;
-        // Map the LUMINANCE (grayscale) of the image to the alpha channel.
+        image.channels = Channels.rgba;
+        // Map the luminance (grayscale) of the image to the alpha channel.
         return remapColors(image, alpha: Channel.luminance);
     }
 ```

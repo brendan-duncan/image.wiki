@@ -36,7 +36,7 @@ void main() {
             return String.fromCharCode(e.codeUnitAt(0) & 0xff);
           }).join('').codeUnits;
 
-          var image = decodeImage(bytes);
+          var image = decodeWebP(bytes);
           var png = encodePng(image);
 
           var png64 = CryptoUtils.bytesToBase64(png);

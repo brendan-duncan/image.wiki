@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:image/image.dart';
 void main() {
   // Read a jpeg image from file.
-  Image image = decodeImage(File('test.jpg').readAsBytesSync());
+  Image image = decodeJpeg(File('test.jpg').readAsBytesSync());
 
   // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
   Image thumbnail = copyResize(image, width: 120);

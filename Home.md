@@ -200,12 +200,13 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/brightness.png)
   
-- Image **bumpToNormal**(Image src, {double strength: 2.0});<br>
+- Image **bumpToNormal**(Image src, {num strength = 2.0});<br>
   _Generate a normal map from a height-field bump image._<br>
   _Returns a new image._<br>
   
-- Image **colorOffset**(Image src, int red, int green, int blue, int alpha);<br>
-  _Apply an offset to the colors of the image (in place).<br>
+- Image **colorOffset**(Image src,
+                 {int red = 0, int green = 0, int blue = 0, int alpha = 0}) {;<br>
+  _Apply an offset to the colors of the image (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/colorOffset.png)
   
@@ -214,7 +215,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/contrast.png)
   
-- Image **convolution**(Image src, List&lt;num&gt; filter, num filterDiv, num offset);<br>
+- Image **convolution**(Image src, List\<num> filter, {num div = 1.0, num offset = 0.0});<br>
   _Apply a convolution filter to the image (in place)._<br>
   _Returns the modified image._<br>
   
@@ -222,18 +223,24 @@ Most filter functions modify images in-place, and return that image to make chai
   _Create a cropped copy of the image._<br>
   _Returns a new image._<br>
 
-- Image **copyInto**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
+- Image **copyInto**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend = true});<br>
   _Copy an area of the src image into dst._<br>
   _Returns the modified dst image._<br>
   ![](http://brendan-duncan.github.io/images/copyInto.png)
+
+- Image **copyRectify**(Image src, {Point topLeft, Point topRight, Point bottomLeft, Point bottomRight, Image toImage});<br>
+  _Returns a copy of the [src] image, where the given rectangle has been mapped to the full image._<br>
   
-- Image **copyResize**(Image src, {int width = -1, int height = -1, Interpolation interpolation = Interpolation.nearest});<br>
+- Image **copyResize**(Image src, {int width, int height, Interpolation interpolation = Interpolation.nearest});<br>
   _Create a resized copy of the image._<br>
   _If width or height are -1, it will be calculated by maintaining the aspect ratio of the original image._<br>
   _**Interpolation**: nearest, linear, cubic_<br>
   _Returns a new image._<br>
   ![](http://brendan-duncan.github.io/images/copyResize.png)
-  
+
+- Image **copyResizeCropSquare**(Image src, int size);<br>
+  _Returns a resized and square cropped copy of the [src] image of [size] size._<br>
+
 - Image **copyRotate**(Image src, num angle, {Interpolation interpolation = Interpolation.nearest});<br>
   _Returns a copy of the [src] image, rotated by [angle] degrees._<br>
   _Returns a new image._<br>
@@ -244,13 +251,12 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/drawShapes.png)
   
-- Image **drawImage**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend: true});<br>
+- Image **drawImage**(Image dst, Image src, {int dstX, int dstY, int srcX, int srcY, int srcW, int srcH, bool blend = true});<br>
   _Draw the src image onto dst._<br>
   _Returns the modified dst image._<br>
   ![](http://brendan-duncan.github.io/images/copyInto.png)
 
-- Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color,
-                     {bool antialias = false, num thickness = 1});<br>
+- Image **drawLine**(Image image, int x1, int y1, int x2, int y2, int color, {bool antialias = false, num thickness = 1});<br>
   _Draw a line (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/drawShapes.png)
@@ -279,6 +285,10 @@ Most filter functions modify images in-place, and return that image to make chai
   _Fill the image with the given color (in place)._<br>
   _Returns the modified image._<br>
   
+- Image fillFlood(Image src, int x, int y, int color, {num threshold = 0.0, bool compareAlpha = false});<br>
+  _Fill the 4-connected shape containing [x],[y] in the image [src] with the given [color]._<br>
+  _Returns the modified image._<br>
+  
 - Image **fillRect**(Image src, int x1, int y1, int x2, int y2, int color);<br>
   _Fill a rectangle with the given color (in place)._<br>
   _Returns the modified image._<br>
@@ -287,8 +297,8 @@ Most filter functions modify images in-place, and return that image to make chai
   _Find the crop area to be used by the trim function._<br>
   _Returns the coordinates as [x, y, width, height]._<br>
 
-- Image **flip**(Image src, int mode);<br>
-  _Flip the image with FLIP_HORIZONTAL, FLIP_VERTICAL, or FLIP_BOTH (in place)._<br>
+- Image **flip**(Image src, Flip mode);<br>
+  _Flip the image with Flip.horizontal, Flip.vertical, or Flip.both (in place)._<br>
   _Returns the modified image._<br>
   
 - Image **gaussianBlur**(Image src, int radius);<br>
@@ -306,7 +316,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/invert.png)
 
-- Image **noise**(Image image, double sigma, {int type = NOISE_GAUSSIAN, Math.Random random});<br>
+- Image **noise**(Image image, double sigma, {NoiseType type = NoiseType.gaussian, math.Random random});<br>
   _Add random noise to pixel values (in place)._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/noise_poisson.png)
@@ -316,18 +326,30 @@ Most filter functions modify images in-place, and return that image to make chai
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/normalize.png)
   
-- Image **pixelate**(Image src, int blockSize, {int mode = PIXELATE_UPPERLEFT});<br>
-  _Pixelate the image (in place)._<br>
+- Image **pixelate**(Image src, int blockSize, {PixelateMode mode = PixelateMode.upperLeft});<br>
+  _Pixelate the [src] image.
+[blockSize] determines the size of the pixelated blocks.
+If [mode] is [PixelateMode.upperLeft] then the upper-left corner of the block will be used for the block color. Otherwise if [mode] is [PixelateMode.average], the average of all the pixels in the block will be used for the block color._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/PIXELATE_AVERAGE.png)
 
-- Image **quantize**(Image src);<br>
-  _Reduces the number of colors in the image to 256._<br>
+- Image **quantize**(Image src, {int numberOfColors = 256, QuantizeMethod method = QuantizeMethod.neuralNet});<br>
+  _Reduces the number of colors in the image to the given amount._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/quantize.png)
   
-- Image **remapColors**(Image src, {int red: RED, int green: GREEN, int blue: BLUE, int alpha: ALPHA});<br>
-  _Remap the color channels of an image (in place)._<br>
+- Image **remapColors**(Image src,
+    { Channel red = Channel.red,
+      Channel green = Channel.green,
+      Channel blue = Channel.blue,
+      Channel alpha = Channel.alpha});<br>
+  _Remap the color channels of the image.
+[red], [green], [blue] and [alpha] should be set to one of the following:
+ [Channel.red], [Channel.green], [Channel.blue], [Channel.alpha], or [Channel.luminance]. For example,
+**remapColors(src, red: Channel.green, green: Channel.red)**
+will swap the red and green channels of the image.
+**remapColors(src, alpha: Channel.luminance)**
+will set the alpha channel to the luminance (grayscale) of the image.._<br>
   _Returns the modified image._<br>
   ![](http://brendan-duncan.github.io/images/remapColors.png)
 

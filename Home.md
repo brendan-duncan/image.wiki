@@ -285,7 +285,7 @@ Most filter functions modify images in-place, and return that image to make chai
   _Fill the image with the given color (in place)._<br>
   _Returns the modified image._<br>
   
-- Image fillFlood(Image src, int x, int y, int color, {num threshold = 0.0, bool compareAlpha = false});<br>
+- Image **fillFlood**(Image src, int x, int y, int color, {num threshold = 0.0, bool compareAlpha = false});<br>
   _Fill the 4-connected shape containing [x],[y] in the image [src] with the given [color]._<br>
   _Returns the modified image._<br>
   

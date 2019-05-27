@@ -58,8 +58,7 @@ void main() {
     // make to the pixels of Image will apply to the canvas.
     Image getImageFromCanvas(Html.CanvasElement canvas) {
       var imageData = canvas.context2D.getImageData(0, 0, canvas.width, canvas.height);
-      return Image.fromBytes(canvas.width, canvas.height, imageData.data, 
-                             format: Format.rgba);
+      return Image.fromBytes(canvas.width, canvas.height, imageData.data);
     }
 ```
 
@@ -72,7 +71,7 @@ void main() {
     // copied to the Canvas.
     void drawImageOntoCanvas(Html.CanvasElement canvas, Image image) {
       var imageData = canvas.context2D.createImageData(image.width, image.height);
-      imageData.data.setRange(0, imageData.data.length, image.getBytes(format: Format.rgba));
+      imageData.data.setRange(0, imageData.data.length, image.getBytes());
       // Draw the buffer onto the canvas.
       canvas.context2D.putImageData(imageData, 0, 0);
     }
@@ -105,7 +104,7 @@ void main() {
 **Map the grayscale of the image to its alpha channel**
 ```dart
     Image grayscaleAlpha(Image image) {
-        // Make sure the image is in RGBA format.
+        // Make sure the image uses the alpha channel.
         image.channels = Channels.rgba;
         // Map the luminance (grayscale) of the image to the alpha channel.
         return remapColors(image, alpha: Channel.luminance);

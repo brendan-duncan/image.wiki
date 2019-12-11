@@ -188,7 +188,7 @@ Most filter functions modify images in-place, and return that image to make chai
   - **contrast**: [todo document]<br>
   - **saturation**: Scale the saturation of the image, where saturation 1.0 is the fully saturated color and saturation 0.0 is fully unsaturated (grayscale) color.<br>
   - **brightness**: A linear multiplier for the RGB color values, brightens (> 1) or dims (< 0) the image.  Default: 1.0.<br>
-  - **exposure**: an exponential multiplier for the RGB color values, as RGB *= pow(2, exposure). Default: 1.0.<br>
+  - **exposure**: an exponential multiplier for the RGB color values, as RGB *= pow(2, exposure). Default: 0.0.<br>
   - **gamma**: An exponential multiplier for the RGB color values, as RGB = pow(RGB, gamma).  A gamma > 1 darkens the image, and gamma < 1 brightens the image. Default: 1.0<br>
   - **hue**: Offset the hue of the image, specified in degrees in the range [0, 360]. Default: 0.0<br>
   - **amount**: The strength that this filter is applied to the image, where 1.0 indicates the filter has full effect, and 0.0 has no effect (the original image is returned unmodified).  Default: 1.0.<br>

@@ -186,33 +186,4 @@ void main() async {
 
   File('thumbnail.png').writeAsBytesSync(encodePng(image));
 }
-
-// Split image into the pieces
-
-import 'package:flutter/material.dart';
-import 'package:image/image.dart' as imglib;
-
-List<Image> splitImage({Image inputImage, int size}) {
-    imglib.Image image = inputImage as imglib.Image;
-
-    final int xLength = (image.width / size).round();
-    final int yLength = (image.height / size).round();
-    List<imglib.Image> pieceList = List<imglib.Image>();
-
-    for (int y = 0; y < size; y++)
-      for (int x = 0; x < size; x++) {
-        pieceList.add(
-          imglib.copyCrop(image, x, y, x * xLength, y * yLength),
-        );
-      }
-
-    //Convert image from image package to Image Widget to display
-    List<Image> outputImageList = List<Image>();
-    for (imglib.Image img in pieceList) {
-      outputImageList.add(Image.memory(imglib.encodeJpg(img)));
-    }
-
-    return outputImageList;
-  }
-
 ```

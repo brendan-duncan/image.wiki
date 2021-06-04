@@ -188,6 +188,41 @@ void main() async {
 }
 ```
 
+**Load and process an image in a separate isolate (Flutter version)**
+
+```dart
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:image/image.dart';
+
+class DecodeParam {
+  final File file;
+  DecodeParam(this.file);
+}
+
+Image decode(DecodeParam param) {
+  // Read an image from file (webp in this case).
+  // decodeImage will identify the format of the image and use the appropriate
+  // decoder.
+  Image image = decodeImage(param.file.readAsBytesSync());
+  // Resize the image to a 120x? thumbnail (maintaining the aspect ratio).
+  Image thumbnail = gaussianBlur(copyResize(image, width: 120), 5);
+  return thumbnail;
+}
+
+// Decode and process an image file in a separate thread (isolate) to avoid
+// stalling the main UI thread.
+void main() async {
+  // Get the processed image from the isolate,
+  // using Flutter's compute top level function
+  // https://api.flutter.dev/flutter/foundation/compute-constant.html
+  Image image = await compute(decode, DecodeParam(File('test.webp')));
+
+  File('thumbnail.png').writeAsBytesSync(encodePng(image));
+}
+```
+
 **Split images into pieces**
 ```dart
 import 'package:flutter/material.dart';

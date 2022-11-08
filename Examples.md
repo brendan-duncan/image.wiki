@@ -233,7 +233,7 @@ List<Image> splitImage({Image inputImage, int horizontalPieceCount, int vertical
 
   final int xLength = (image.width / horizontalPieceCount).round();
   final int yLength = (image.height / verticalPieceCount).round();
-  List<imglib.Image> pieceList = List<imglib.Image>();
+  List<imglib.Image> pieceList = List<imglib.Image>.empty(growable: true);
 
   for (int y = 0; y < verticalPieceCount; y++)
     for (int x = 0; x < horizontalPieceCount; x++) {
@@ -243,7 +243,7 @@ List<Image> splitImage({Image inputImage, int horizontalPieceCount, int vertical
     }
 
   //Convert image from image package to Image Widget to display
-  List<Image> outputImageList = List<Image>();
+  List<Image> outputImageList = List<Image>.empty(growable: true);
   for (imglib.Image img in pieceList) {
     outputImageList.add(Image.memory(imglib.encodeJpg(img)));
   }
